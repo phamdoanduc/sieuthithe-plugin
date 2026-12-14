@@ -1,0 +1,35 @@
+{
+  "name": "sieuthithe",
+  "displayName": "Siêu Thị Thẻ",
+  "description": "Official Siêu Thị Thẻ plugin for Cursor — Vietnam prepaid card exchange, softcard store, sales analytics & B2B API management via 15 scoped MCP tools.",
+  "version": "1.1.0",
+  "author": {
+    "name": "Siêu Thị Thẻ",
+    "url": "https://sieuthithe.vn"
+  },
+  "homepage": "https://sieuthithe.vn/mcp-guide",
+  "repository": "https://github.com/phamdoanduc/sieuthithe-plugin",
+  "logo": "assets/logo.svg",
+  "mcpServers": {
+    "sieuthithe": {
+      "url": "https://sieuthithe.vn/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:SIEUTHITHE_API_KEY}"
+      }
+    }
+  },
+  "license": "MIT",
+  "keywords": [
+    "vietnam",
+    "prepaid-card",
+    "card-exchange",
+    "softcard",
+    "telco",
+    "game-card",
+    "wallet",
+    "analytics",
+    "api",
+    "mcp",
+    "sieuthithe"
+  ]
+}

@@ -23,12 +23,26 @@ https://sieuthithe.vn/mcp
 
 ## Quick Installation
 
-### Option 1: Antigravity CLI
+### 1. Official MCP Registry (`vn.sieuthithe/mcp`) · VS Code / GitHub MCP
+Published live on `https://registry.modelcontextprotocol.io/v0.1/servers/vn.sieuthithe%2Fmcp/versions/1.1.0` — discoverable in VS Code MCP Gallery, GitHub MCP Registry, and compatible MCP clients.
+
+### 2. Google Antigravity CLI
 ```bash
 agy plugin install https://github.com/phamdoanduc/sieuthithe-plugin
 ```
 
-### Option 2: Manual `mcp_config.json`
+### 3. Anthropic Claude Code
+```bash
+/plugin marketplace add phamdoanduc/sieuthithe-plugin
+/plugin install sieuthithe@sieuthithe
+```
+
+### 4. Google Gemini CLI
+```bash
+gemini extensions install https://github.com/phamdoanduc/sieuthithe-plugin
+```
+
+### 5. Cursor / Windsurf / Manual `mcp_config.json`
 ```json
 {
   "mcpServers": {
