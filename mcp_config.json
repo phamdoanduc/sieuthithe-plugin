@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "sieuthithe": {
+      "url": "https://sieuthithe.vn/mcp",
+      "headers": {
+        "Authorization": "Bearer ${SIEUTHITHE_API_KEY}"
+      },
+      "variables": [
+        {
+          "name": "SIEUTHITHE_API_KEY",
+          "title": "Siêu Thị Thẻ API Key (Partner Key)",
+          "description": "Partner Key từ mục Kết nối API trên sieuthithe.vn (để truy vấn số dư ví, biến động quỹ và lịch sử giao dịch).",
+          "link": "https://sieuthithe.vn/merchant/list"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "sieuthithe",
+  "displayName": "Siêu Thị Thẻ",
+  "version": "1.0.0",
+  "description": "Vietnam prepaid card exchange (đổi thẻ cào, nạp thẻ cào), telco/game softcard API (mua mã thẻ), VietQR wallet & MD5 tools via read-only MCP.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Integrate Siêu Thị Thẻ card exchange (/chargingws/v2) with timing-safe MD5 callback verification in this project",
+    "Check live Viettel, Vinaphone, Garena, and Zing exchange fees and softcard stock on Siêu Thị Thẻ",
+    "Check my Siêu Thị Thẻ wallet balance and reconcile the last 20 charging and wallet transactions"
+  ],
+  "category": "Developer Tools",
+  "author": {
+    "name": "Siêu Thị Thẻ",
+    "url": "https://sieuthithe.vn"
+  },
+  "homepage": "https://sieuthithe.vn/mcp-guide",
+  "repository": "https://github.com/phamdoanduc/sieuthithe-plugin",
+  "license": "MIT",
+  "keywords": [
+    "vietnam",
+    "prepaid-card",
+    "card-exchange",
+    "softcard",
+    "telco",
+    "game-card",
+    "viettel",
+    "garena",
+    "zing",
+    "wallet",
+    "api",
+    "mcp",
+    "doithecao",
+    "muamathe",
+    "sieuthithe"
+  ]
+}

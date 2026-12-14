@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" role="img" aria-label="Siêu Thị Thẻ Logo">
+  <defs>
+    <linearGradient id="stvn-plugin-bg" x1="4" y1="2" x2="60" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#222830"/>
+      <stop offset="55%" stop-color="#14181D"/>
+      <stop offset="100%" stop-color="#0B0D10"/>
+    </linearGradient>
+    <radialGradient id="stvn-plugin-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(50 52) rotate(-135) scale(46)">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stvn-plugin-rim" x1="2" y1="2" x2="62" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#9CA3AF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="stvn-plugin-white" x1="15" y1="15" x2="46" y2="35" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E4E7EC"/>
+    </linearGradient>
+    <linearGradient id="stvn-plugin-jade" x1="18" y1="49" x2="49" y2="29" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="55%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 1:1 Square Canvas (128x128) with ~9.4% transparent padding (12px each side) -->
+  <g transform="translate(12 12) scale(1.625)">
+    <!-- Obsidian Carbon Squircle + Ambient Jade Glow + Dual-Theme Contrast Rim -->
+    <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="16" fill="url(#stvn-plugin-bg)"/>
+    <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="16" fill="url(#stvn-plugin-glow)"/>
+    <rect x="1.5" y="1.5" width="61" height="61" rx="15.25" stroke="url(#stvn-plugin-rim)" stroke-width="1.5"/>
+
+    <!-- Top Interlocking S-Ribbon (Crisp Platinum White) -->
+    <path d="M 46.8 15 H 25.125 A 10.125 10.125 0 0 0 25.125 35.25 H 28.0 L 31.5 28.75 H 25.125 A 3.625 3.625 0 0 1 25.125 21.5 H 43.0 L 46.8 15 Z" fill="url(#stvn-plugin-white)"/>
+
+    <!-- Bottom Interlocking S-Ribbon (Studio Jade Emerald) -->
+    <path d="M 17.2 49 H 38.875 A 10.125 10.125 0 0 0 38.875 28.75 H 36.0 L 32.5 35.25 H 38.875 A 3.625 3.625 0 0 1 38.875 42.5 H 21.0 L 17.2 49 Z" fill="url(#stvn-plugin-jade)"/>
+  </g>
+</svg>
