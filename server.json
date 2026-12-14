@@ -1,0 +1,45 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "vn.sieuthithe/mcp",
+  "title": "Siêu Thị Thẻ — Vietnam Card Exchange, Softcard & B2B API",
+  "description": "Vietnam prepaid card exchange, softcard catalog, sales analytics & B2B Merchant APIs (15 tools).",
+  "version": "1.1.0",
+  "websiteUrl": "https://sieuthithe.vn/mcp-guide",
+  "repository": {
+    "url": "https://github.com/phamdoanduc/sieuthithe-plugin",
+    "source": "github",
+    "id": "1496205192"
+  },
+  "icons": [
+    {
+      "src": "https://sieuthithe.vn/images/brand/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://sieuthithe.vn/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional Bearer token (stt_mcp_... from https://sieuthithe.vn/mcp/permissions) for 11 scoped account tools; 4 public tools work without authentication.",
+          "value": "Bearer {api_key}",
+          "isRequired": false,
+          "isSecret": true,
+          "variables": {
+            "api_key": {
+              "description": "AI / MCP Token from https://sieuthithe.vn/mcp/permissions",
+              "isSecret": true,
+              "isRequired": false,
+              "placeholder": "stt_mcp_..."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
