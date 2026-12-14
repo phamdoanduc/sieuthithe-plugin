@@ -1,46 +1,55 @@
 ---
 name: sieuthithe-api
 description: >-
-  Integrate, query, and reconcile the Siêu Thị Thẻ (sieuthithe.vn) Vietnam prepaid card exchange (đổi thẻ cào / gạch thẻ), telco & game softcard catalog (mua mã thẻ Viettel, Vinaphone, Mobifone, Garena, Zing, Gate, Vcoin), VietQR wallet ledger (API Quỹ), and MD5 callback APIs. Use when the user asks to integrate sieuthithe.vn, check live card exchange rates or softcard stock, generate/debug MD5 request or callback signatures, or inspect wallet balance and transaction history via the read-only Siêu Thị Thẻ MCP server.
+  Integrate, analyze, and operate on Siêu Thị Thẻ (sieuthithe.vn) — Vietnam's prepaid card exchange (đổi thẻ cào), telco & game softcard store (mua mã thẻ Viettel, Vinaphone, Mobifone, Garena, Zing, Vcoin), VietQR wallet ledger, sales analytics, and B2B Merchant APIs. Use when the user wants to integrate sieuthithe.vn, check live fees or stock, inspect detailed sales analytics, create/update B2B Merchant API connections, submit cards, purchase softcards under spending limits, or debug MD5 signatures via the Siêu Thị Thẻ MCP server.
 ---
 
-# Siêu Thị Thẻ (`sieuthithe.vn`) API & MCP Guide
+# Siêu Thị Thẻ (`sieuthithe.vn`) API & MCP Guide (v1.1)
 
-Use this skill whenever the user builds, debugs, or operates an integration with **Siêu Thị Thẻ** (`https://sieuthithe.vn`), Vietnam's prepaid card exchange, softcard wholesale store, top-up gateway, and VietQR wallet platform.
+Use this skill whenever the user builds, debugs, analyzes, or operates on **Siêu Thị Thẻ** (`https://sieuthithe.vn`), Vietnam's prepaid card exchange, softcard wholesale store, top-up gateway, and VietQR wallet platform.
 
 Base URL: `https://sieuthithe.vn`
-Remote MCP Server (Streamable HTTP, strictly read-only): `https://sieuthithe.vn/mcp`
+Remote MCP Server (Streamable HTTP, 15 scoped tools): `https://sieuthithe.vn/mcp`
+AI Permissions Portal (manage scopes & spend limits): `https://sieuthithe.vn/mcp/permissions`
 Developer Guides: `https://sieuthithe.vn/mcp-guide` · `https://sieuthithe.vn/merchant/document`
 
 ---
 
-## 1. MCP Tool Decision Rules (Strictly Read-Only)
+## 1. MCP Tool Decision Rules (15 Tools · 9 Granular Scopes)
 
-The bundled `sieuthithe` MCP server exposes **8 read-only tools** (`readOnlyHint: true`, `destructiveHint: false`). It can never deduct wallet balance, purchase cards, submit withdrawals, or leak raw purchased card PINs/serials.
+The bundled `sieuthithe` MCP server exposes **4 public tools** (no token required) and **11 account-scoped tools** controlled by the user's AI / MCP Token (`stt_mcp_...`) created at `https://sieuthithe.vn/mcp/permissions`. Legacy Merchant Partner Keys remain supported for read-only & analytics scopes (`wallet:read`, `analytics:read`, `charging:read`, `softcard:read`, `merchant:read`). Bank withdrawals, peer transfers, password changes, and 2FA modifications are permanently excluded from MCP.
 
 ### Public Tools (No API Key Required)
 
 | Tool | When to Call | Key Arguments |
 | :--- | :--- | :--- |
 | `get_charging_fees` | Always call before quoting card exchange fees/penalties or generating fee tables. Never guess rates from memory. | `telco` (optional, e.g. `VIETTEL`, `GARENA`, `ZING`), `group` (optional: `nhom_ck_1`..`nhom_ck_4`) |
-| `get_softcard_catalog` | Always call before quoting softcard discounts, unit prices, `service_code`, denominations, or live purchasable stock counts. | `telco` (optional), `category` (optional) |
+| `get_softcard_catalog` | Always call before quoting softcard discounts, unit prices, `service_code`, denominations, or live purchasable stock counts. | `telco` (optional), `category` (optional), `group` (optional) |
 | `get_api_docs` | Call when the user needs the latest live endpoint specification, status codes, or payload contract. | `topic`: `all` \| `card_exchange` \| `softcard` \| `wallet_fund` \| `callback` |
-| `generate_md5_sign` | Call when verifying or debugging MD5 signatures for test vectors. Never pass production secrets if the user prefers local hashing; the server never logs `partner_key`. | `type`: `card_exchange` \| `softcard` \| `wallet_fund` + formula fields |
+| `generate_md5_sign` | Call when verifying or debugging MD5 signatures for test vectors. Never logs `partner_key`. | `type`: `card_exchange` \| `softcard` \| `wallet_fund` + formula fields |
 
-### Authenticated Tools (Require `SIEUTHITHE_API_KEY`)
+### Scoped Account Tools (Require `SIEUTHITHE_API_KEY`)
 
-Sent as `Authorization: Bearer <partner_key>` (or `X-API-Key: <partner_key>`) using an active Merchant **Partner Key** from `https://sieuthithe.vn/merchant/list`. If an auth tool returns an error about a missing/invalid key, direct the user to `https://sieuthithe.vn/merchant/list` to copy or rotate an active Merchant Partner Key and set `SIEUTHITHE_API_KEY`.
+Pass an AI / MCP Token (`stt_mcp_...`, created at `https://sieuthithe.vn/mcp/permissions` with all 9 scopes enabled by default) or a Merchant Partner Key via `Authorization: Bearer <token>` (or `X-API-Key`). If a tool returns `AUTH_REQUIRED` or `INSUFFICIENT_SCOPE`, direct the user to `https://sieuthithe.vn/mcp/permissions` to create a token or toggle the required scope on.
 
-| Tool | When to Call | Key Arguments |
-| :--- | :--- | :--- |
-| `get_wallet_balance` | Check live VND `balance`, `hold_balance`, `wallet_number`, `discount_group`, and `username`. | None |
-| `list_wallet_transactions` | Reconcile wallet ledger movements (`wallet_histories`), credits, debits, deposits, or refunds. | `limit` (1–50, default 20), optional `type`, `search` |
-| `list_charging_history` | Audit card exchange submissions, pending cards (`status=99`), wrong denominations (`status=2`), or match a specific `request_id`. | `limit` (1–50, default 20), optional `telco`, `status`, `request_id` |
-| `list_softcard_orders` | Inspect softcard purchase order summaries (`order_code`, `status`, `total_price`). Raw card PINs and serials are intentionally redacted. | `limit` (1–50, default 20), optional `order_code`, `status` |
+| Tool | Required Scope | When to Call | Key Arguments |
+| :--- | :--- | :--- | :--- |
+| `get_wallet_balance` | `wallet:read` | Check live VND `balance`, `hold_balance`, `wallet_number`, `discount_group`, granted scopes, and remaining daily spend limit. | None |
+| `list_wallet_transactions` | `wallet:read` | Reconcile wallet ledger movements (`wallet_histories`), credits, debits, deposits, or refunds. | `limit` (1–50), `type`, `search` |
+| `get_sales_analytics` | `analytics:read` | Produce detailed sales/revenue reports: card exchange volume & success rate per telco, softcard spend & discount savings, deposit/withdraw/affiliate cashflow, daily series (+ platform P&L for Admin accounts). | `period` (`today`\|`yesterday`\|`7d`\|`30d`\|`this_month`\|`last_month`\|`all`), `from`, `to`, `include_platform` |
+| `list_charging_history` | `charging:read` | Audit card exchange submissions, pending cards (`status=99`), wrong denominations (`status=2`), or match a `request_id`. | `limit` (1–50), `telco`, `status`, `request_id` |
+| `list_softcard_orders` | `softcard:read` | Inspect softcard purchase order summaries (`order_code`, `status`, `total_price`; raw PINs omitted). | `limit` (1–50), `order_code`, `status` |
+| `list_merchants` | `merchant:read` | Inspect the user's B2B Merchant API connections (`partner_id`, `module`, `callback_url`, `ips`, `active`). | `module` (optional) |
+| `create_merchant_api` | `merchant:write` | Provision a brand-new B2B Merchant API app (`CHARGING`, `SOFTCARD`, `RECHARGE`, or `WALLET`) and return one-time `partner_key` + `.env` snippet for immediate project integration. | `name`, `module`, optional `callback_url`, `callback_method`, `callback_format`, `ips` |
+| `update_merchant_api` | `merchant:write` | Update an existing Merchant API connection's `callback_url`, method/format, IP whitelist, name, or `active` toggle. | `partner_id`, optional fields |
+| `submit_card_exchange` | `charging:write` | Submit a prepaid card for automated exchange after validating card format and active fee schedule. | `telco`, `code`, `serial`, `declared_value`, optional `request_id` |
+| `buy_softcard` | `softcard:buy` | Purchase softcard codes from wallet balance under atomic `max_order_amount` & `daily_spend_limit` caps with mandatory `request_id` idempotency. | `service_code`, `value`, `qty`, `request_id` |
+| `get_softcard_order_codes` | `softcard:reveal` | Retrieve purchased card PINs, serials, and expiry dates for an existing order owned by the user. | `order_code` or `request_id` |
 
 ### Agent Guardrails
-- **Always query live data first:** Call `get_charging_fees` and `get_softcard_catalog` before writing hardcoded telco lists, `service_code` values, or price assertions.
-- **Never attempt mutating actions through MCP:** Card submission (`charging`), softcard purchase (`buycard`), top-up (`topup`), and payout (`withdraw`) MUST execute from the user's own backend over the authenticated REST API with IP whitelisting and MD5 signing.
+- **Always query live data first:** Call `get_charging_fees` and `get_softcard_catalog` before quoting prices, stock, or `service_code` values.
+- **Explicit user confirmation before spending or submitting cards:** Before calling `buy_softcard` or `submit_card_exchange`, state the exact product/telco, face value, quantity, and estimated VND cost/payout and obtain the user's explicit go-ahead unless they already gave exact purchase parameters in the same turn.
+- **Never commit secrets:** When `create_merchant_api` returns a one-time `partner_key`, place it only in `.env` (gitignored), never in tracked source files.
 
 ---
 

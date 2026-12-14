@@ -2,13 +2,13 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "sieuthithe",
   "displayName": "Siêu Thị Thẻ",
-  "version": "1.0.0",
-  "description": "Vietnam prepaid card exchange (đổi thẻ cào, nạp thẻ cào), telco/game softcard API (mua mã thẻ), VietQR wallet & MD5 tools via read-only MCP.",
+  "version": "1.1.0",
+  "description": "Vietnam prepaid card exchange (đổi thẻ cào), telco/game softcard store (mua mã thẻ), sales analytics & B2B API management via scoped MCP.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Integrate Siêu Thị Thẻ card exchange (/chargingws/v2) with timing-safe MD5 callback verification in this project",
-    "Check live Viettel, Vinaphone, Garena, and Zing exchange fees and softcard stock on Siêu Thị Thẻ",
-    "Check my Siêu Thị Thẻ wallet balance and reconcile the last 20 charging and wallet transactions"
+    "Create a Siêu Thị Thẻ CHARGING API connection and integrate /chargingws/v2 with timing-safe MD5 callback verification",
+    "Analyze my Siêu Thị Thẻ sales revenue, telco success rates, softcard spend, and cashflow over the last 7 days",
+    "Check live Viettel, Vinaphone, Garena, and Zing exchange fees and softcard stock on Siêu Thị Thẻ"
   ],
   "category": "Developer Tools",
   "author": {
@@ -29,6 +29,7 @@
     "garena",
     "zing",
     "wallet",
+    "analytics",
     "api",
     "mcp",
     "doithecao",

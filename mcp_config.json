@@ -8,9 +8,9 @@
       "variables": [
         {
           "name": "SIEUTHITHE_API_KEY",
-          "title": "Siêu Thị Thẻ API Key (Partner Key)",
-          "description": "Partner Key từ mục Kết nối API trên sieuthithe.vn (để truy vấn số dư ví, biến động quỹ và lịch sử giao dịch).",
-          "link": "https://sieuthithe.vn/merchant/list"
+          "title": "Siêu Thị Thẻ AI / MCP Token (hoặc Partner Key)",
+          "description": "Tạo AI Token phân quyền chi tiết (stt_mcp_...) tại sieuthithe.vn/mcp/permissions (mở full doanh số, xin API, đổi thẻ, mua thẻ có hạn mức) hoặc dùng Partner Key cho chế độ chỉ đọc.",
+          "link": "https://sieuthithe.vn/mcp/permissions"
         }
       ]
     }

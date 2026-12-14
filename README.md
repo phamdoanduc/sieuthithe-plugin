@@ -1,43 +1,34 @@
-# Siêu Thị Thẻ — Official Antigravity Plugin & MCP Server
+# Siêu Thị Thẻ — Official Antigravity Plugin & MCP Server (v1.1.0)
 
-Official Antigravity plugin for [**Siêu Thị Thẻ**](https://sieuthithe.vn) — the first Vietnamese prepaid card exchange (*đổi thẻ cào*), telco/game softcard catalog (*mua mã thẻ*), and VietQR wallet platform with a native **Streamable HTTP MCP Server**.
+Official Antigravity plugin for [**Siêu Thị Thẻ**](https://sieuthithe.vn) — the first Vietnamese prepaid card exchange (*đổi thẻ cào*), telco/game softcard catalog (*mua mã thẻ*), and VietQR wallet platform with a native **Streamable HTTP MCP Server** and a **granular AI Permissions Portal** (`https://sieuthithe.vn/mcp/permissions`).
 
-Query live telco/game exchange rates, check real-time softcard stock, generate and debug MD5 request/callback signatures, inspect wallet balances, and reconcile transaction ledgers directly from your AI coding environment — with **zero local runtime dependencies** and a **strictly read-only** security architecture.
+Query live telco/game exchange rates and softcard stock, generate/debug MD5 signatures, inspect detailed sales analytics and revenue breakdowns, create/configure B2B Merchant API connections directly from your IDE, submit prepaid cards, and purchase softcards under user-controlled per-order & daily spending limits.
 
 ---
 
 ## Architecture
 
 ```text
-Antigravity / AI Agent
+Antigravity / Cursor / Claude / VS Code
         │
-        │  HTTPS Streamable HTTP (JSON-RPC 2.0)
+        │  HTTPS Streamable HTTP (JSON-RPC 2.0 · 15 Scoped Tools)
         ▼
-https://sieuthithe.vn/mcp   (Read-Only MCP Server · 8 Tools)
-   ├── Public Tools (4) ──▶ Live fees, softcard stock, API docs, MD5 helper (No key needed)
-   └── Auth Tools   (4) ──▶ Wallet balance, ledger, charging & order history (Bearer Partner Key)
-
-Developer Backend (PHP / Node.js / Python)
-        │  Guided by bundled `sieuthithe-api` skill (MD5 signing + IP whitelist)
-        ▼
-https://sieuthithe.vn/chargingws/v2  ·  /api/cardws  ·  /api/walletws
+https://sieuthithe.vn/mcp
+   ├── Public Tools (4)          ──▶ Live fees, softcard stock, API docs, MD5 helper (No key needed)
+   └── Scoped Account Tools (11) ──▶ Controlled per-token at https://sieuthithe.vn/mcp/permissions
+                                      (9 granular scopes, per-order & daily spend caps, live audit log)
 ```
 
 ---
 
 ## Quick Installation
 
-### Option 1: Antigravity Marketplace (1-Click)
-Search for **Siêu Thị Thẻ** in the Antigravity Plugins Manager and click **Install**.
-
-### Option 2: Antigravity CLI
+### Option 1: Antigravity CLI
 ```bash
 agy plugin install https://github.com/phamdoanduc/sieuthithe-plugin
 ```
 
-### Option 3: Manual `mcp_config.json`
-Add the remote MCP server directly to `~/.gemini/config/mcp_config.json`:
-
+### Option 2: Manual `mcp_config.json`
 ```json
 {
   "mcpServers": {
@@ -51,67 +42,59 @@ Add the remote MCP server directly to `~/.gemini/config/mcp_config.json`:
 }
 ```
 
-### Setting Up `SIEUTHITHE_API_KEY` (Optional for Public Tools)
-- The **4 public tools** work immediately without an API key.
-- To enable the **4 account reconciliation tools** (`get_wallet_balance`, `list_wallet_transactions`, `list_charging_history`, `list_softcard_orders`), create or copy an active Merchant **Partner Key** at [**sieuthithe.vn/merchant/list**](https://sieuthithe.vn/merchant/list) and paste it when Antigravity prompts for `SIEUTHITHE_API_KEY`.
+### Setting Up `SIEUTHITHE_API_KEY`
+- **4 public tools** work immediately with no account or token.
+- **Full 15 tools (Recommended):** Create a named AI / MCP Token (`stt_mcp_...`) at [**sieuthithe.vn/mcp/permissions**](https://sieuthithe.vn/mcp/permissions) where you can toggle all **9 granular permission scopes** (all enabled by default) and configure per-order / daily spend caps.
+- **Legacy Merchant Partner Key:** Also accepted for read-only & analytics scopes (`wallet:read`, `analytics:read`, `charging:read`, `softcard:read`, `merchant:read`).
 
 ---
 
-## Available MCP Tools (8 Read-Only Tools)
+## Available MCP Tools (15 Tools)
 
-| Tool | Auth | Description |
+| Tool | Required Scope | Description |
 | :--- | :--- | :--- |
-| `get_charging_fees` | Public | Fetch live prepaid card exchange fees and wrong-value penalties by `telco` and discount `group` (`nhom_ck_1`–`nhom_ck_4`). |
-| `get_softcard_catalog` | Public | Browse telco & game softcards (Viettel, Vinaphone, Mobifone, Garena, Zing, Gate, Vcoin) with live discounts, unit prices, and purchasable stock counts. |
-| `get_api_docs` | Public | Retrieve live REST API specifications (`all`, `card_exchange`, `softcard`, `wallet_fund`, `callback`). |
-| `generate_md5_sign` | Public | Compute and verify exact MD5 signatures for `card_exchange`, `softcard`, and `wallet_fund` payloads (never logs `partner_key`). |
-| `get_wallet_balance` | API Key | Return live VND `balance`, `hold_balance`, `wallet_number`, `discount_group`, and `username`. |
-| `list_wallet_transactions` | API Key | List recent wallet ledger entries (`limit` 1–50, filterable by `type` and `search`). |
-| `list_charging_history` | API Key | Inspect card exchange submissions (`limit` 1–50, filterable by `telco`, `status`, and `request_id`). |
-| `list_softcard_orders` | API Key | View softcard order summaries (`limit` 1–50, filterable by `order_code` and `status`). Raw PINs/serials are never returned. |
+| `get_charging_fees` | Public | Live card exchange fees and wrong-value penalties by `telco` and discount `group`. |
+| `get_softcard_catalog` | Public | Active telco & game softcards with tier discounts, VND unit prices, and live purchasable stock. |
+| `get_api_docs` | Public | Production B2B REST API specifications (`all`, `card_exchange`, `softcard`, `wallet_fund`, `callback`). |
+| `generate_md5_sign` | Public | Compute exact MD5 signatures for `card_exchange`, `softcard`, and `wallet_fund` (never logs secrets). |
+| `get_wallet_balance` | `wallet:read` | Live VND balance, hold balance, discount tier, granted scopes, and remaining daily spend cap. |
+| `list_wallet_transactions` | `wallet:read` | Recent wallet ledger entries (`limit` 1–50, filterable by `type` and `search`). |
+| `get_sales_analytics` | `analytics:read` | Detailed revenue & conversion analytics (per-telco breakdown, softcard spend/savings, deposit/withdraw cashflow, daily series; Admin accounts also see platform P&L). |
+| `list_charging_history` | `charging:read` | Recent card exchange submissions (filterable by `telco`, `status`, `request_id`; PINs masked). |
+| `list_softcard_orders` | `softcard:read` | Softcard order summaries (`order_code`, totals, status — raw PINs omitted). |
+| `list_merchants` | `merchant:read` | List B2B Merchant API apps (`partner_id`, module, callback URL, IP whitelist, active state). |
+| `create_merchant_api` | `merchant:write` | Create a new B2B Merchant API app (`CHARGING`, `SOFTCARD`, `RECHARGE`, `WALLET`) & return one-time `partner_key` + `.env` snippet. |
+| `update_merchant_api` | `merchant:write` | Update `callback_url` (SSRF-validated), method, format, IP whitelist, name, or active status. |
+| `submit_card_exchange` | `charging:write` | Submit a prepaid card for automated exchange with format, duplicate, and anti-spam checks. |
+| `buy_softcard` | `softcard:buy` | Purchase softcards using VND wallet balance with strict `request_id` idempotency and atomic per-order / daily spend caps. |
+| `get_softcard_order_codes` | `softcard:reveal` | Retrieve card PINs/serials for a specific softcard order owned by the account. |
 
 ---
 
-## Bundled Skill: `sieuthithe-api`
+## Security & Permission Controls
 
-The plugin bundles `skills/sieuthithe-api/SKILL.md`, teaching Antigravity:
-- Real production endpoints (`/chargingws/v2`, `/api/cardws`, `/api/walletws`, `/api/rechargews`, `/api/client/withdraw`)
-- Exact MD5 signature formulas (`md5(partner_key + code + serial)` vs `md5(partner_key + partner_id + command + request_id)`)
-- Copy-paste PHP/Laravel, Node.js, and Python integration patterns
-- Mandatory callback security checks (timing-safe comparison, `(code, serial)` binding, `status=2` wrong-value handling, and DB row-lock idempotency)
-
-### Example Prompts
-- *"Check live Viettel, Vinaphone, Garena, and Zing exchange fees and softcard stock on Siêu Thị Thẻ"*
-- *"Integrate Siêu Thị Thẻ card exchange (`/chargingws/v2`) with timing-safe MD5 callback verification in this project"*
-- *"Check my Siêu Thị Thẻ wallet balance and reconcile the last 20 charging and wallet transactions"*
-
----
-
-## Security Model
-
-This MCP server is **strictly read-only by design (`v1`)**:
-- **Zero balance deduction risk:** No tool can buy cards, transfer funds, withdraw VND, or mutate account state — even under prompt injection.
-- **No raw PIN/serial exposure:** `list_softcard_orders` returns order metadata and totals only; purchased card PINs and serials are redacted.
-- **Timing-safe auth & zero secret logging:** Bearer keys are verified against active Merchant records via `hash_equals`, and `generate_md5_sign` never persists or logs `partner_key`.
-- **Rate-limited HTTPS:** Served exclusively over HTTPS (`120 req/min` rate limit, `Cache-Control: no-store`).
+- **Granular per-token scopes:** Toggle any of the 9 scopes on/off in real time at `https://sieuthithe.vn/mcp/permissions` without rotating your token.
+- **Atomic spending guardrails:** `buy_softcard` enforces both `max_order_amount` and `daily_spend_limit` inside a row-locked DB transaction alongside mandatory `request_id` idempotency.
+- **Hard-excluded high-risk operations:** Bank withdrawals, peer wallet transfers, password changes, and 2FA modifications are never exposed via MCP regardless of granted scopes.
+- **Transparent AI Audit Log:** Every authenticated tool call is recorded in `mcp_audit_logs` (never logging PINs or keys), visible in `/mcp/permissions`.
 
 ---
 
 ## Hướng dẫn nhanh (Tiếng Việt)
 
-**Siêu Thị Thẻ Plugin** giúp lập trình viên dùng Google Antigravity, Cursor hoặc Claude kết nối trực tiếp tới máy chủ MCP chính thức tại `https://sieuthithe.vn/mcp`:
-
-1. **Cài 1-click** trên Antigravity Plugins Manager hoặc chạy `agy plugin install https://github.com/phamdoanduc/sieuthithe-plugin`.
-2. **Dùng ngay 4 công cụ công khai (không cần key):** Tra bảng chiết khấu đổi thẻ thực tế, kiểm tra tồn kho & giá mã thẻ Viettel/Garena/Zing, đọc tài liệu API mới nhất và kiểm thử chữ ký MD5.
-3. **Tra cứu ví & đối soát (cần Partner Key):** Lấy Partner Key đang hoạt động tại [sieuthithe.vn/merchant/list](https://sieuthithe.vn/merchant/list) và dán vào biến `SIEUTHITHE_API_KEY`.
-4. **An toàn tuyệt đối 100% chỉ đọc (Read-Only):** AI không bao giờ có quyền trừ tiền ví, mua thẻ hay lộ mã PIN thẻ đã mua. Mọi lệnh chi tiêu chỉ thực hiện từ backend của bạn kèm chữ ký MD5 và IP Whitelist.
+1. Cài plugin bằng 1 lệnh: `agy plugin install https://github.com/phamdoanduc/sieuthithe-plugin`
+2. Truy cập [**sieuthithe.vn/mcp/permissions**](https://sieuthithe.vn/mcp/permissions) để tạo **AI / MCP Token (`stt_mcp_...`)** — mặc định mở sẵn toàn bộ 9 nhóm quyền (xem doanh số, tạo/sửa kết nối API, đổi thẻ, mua mã thẻ có hạn mức an toàn) hoặc tùy chỉnh bật/tắt theo ý muốn.
+3. Dán token vào cấu hình MCP rồi hỏi AI ngay trong Antigravity / Cursor / Claude:
+   - *"Phân tích doanh số đổi thẻ, mua thẻ và dòng tiền 7 ngày qua trên Siêu Thị Thẻ"*
+   - *"Tạo kết nối API đổi thẻ mới rồi tích hợp `/chargingws/v2` + callback bảo mật vào dự án này"*
+   - *"Kiểm tra kho rồi mua giúp tôi 1 thẻ Garena 50k"*
 
 ---
 
 ## Links & Support
 
+- **AI Permissions Portal:** https://sieuthithe.vn/mcp/permissions
 - **MCP & AI Agent Guide:** https://sieuthithe.vn/mcp-guide
-- **B2B REST API Documentation & Sandbox:** https://sieuthithe.vn/merchant/document
-- **Merchant API Keys:** https://sieuthithe.vn/merchant/list
+- **B2B REST API Docs & Sandbox:** https://sieuthithe.vn/merchant/document
 - **AI Discovery File (`llms.txt`):** https://sieuthithe.vn/llms.txt
 - **License:** MIT
