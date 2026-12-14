@@ -1,6 +1,6 @@
-# Siêu Thị Thẻ — Official Antigravity Plugin & MCP Server (v1.1.0)
+# Siêu Thị Thẻ — Official Multi-AI Plugin & MCP Server (v1.2.0)
 
-Official Antigravity plugin for [**Siêu Thị Thẻ**](https://sieuthithe.vn) — the first Vietnamese prepaid card exchange (*đổi thẻ cào*), telco/game softcard catalog (*mua mã thẻ*), and VietQR wallet platform with a native **Streamable HTTP MCP Server** and a **granular AI Permissions Portal** (`https://sieuthithe.vn/mcp/permissions`).
+Official plugin & remote MCP Server for [**Siêu Thị Thẻ**](https://sieuthithe.vn) — the first Vietnamese prepaid card exchange (*đổi thẻ cào*), telco/game softcard catalog (*mua mã thẻ*), and VietQR wallet platform with native **Streamable HTTP MCP**, **OAuth 2.1 + PKCE + Dynamic Client Registration**, and a **granular AI Permissions Portal** (`https://sieuthithe.vn/mcp/permissions`).
 
 Query live telco/game exchange rates and softcard stock, generate/debug MD5 signatures, inspect detailed sales analytics and revenue breakdowns, create/configure B2B Merchant API connections directly from your IDE, submit prepaid cards, and purchase softcards under user-controlled per-order & daily spending limits.
 
@@ -9,14 +9,15 @@ Query live telco/game exchange rates and softcard stock, generate/debug MD5 sign
 ## Architecture
 
 ```text
-Antigravity / Cursor / Claude / VS Code
+Claude / ChatGPT / Antigravity / Cursor / VS Code / Gemini CLI
         │
-        │  HTTPS Streamable HTTP (JSON-RPC 2.0 · 15 Scoped Tools)
-        ▼
-https://sieuthithe.vn/mcp
-   ├── Public Tools (4)          ──▶ Live fees, softcard stock, API docs, MD5 helper (No key needed)
-   └── Scoped Account Tools (11) ──▶ Controlled per-token at https://sieuthithe.vn/mcp/permissions
-                                      (9 granular scopes, per-order & daily spend caps, live audit log)
+        ├── OAuth 2.1 + PKCE (S256) + RFC 7591 DCR ──▶ https://sieuthithe.vn/mcp/oauth
+        │       (Claude Connectors, ChatGPT Apps, OAuth MCP clients)
+        │
+        └── Streamable HTTP + Optional Bearer Token ─▶ https://sieuthithe.vn/mcp
+                ├── Public Tools (4)          ──▶ Live fees, softcard stock, API docs, MD5 helper
+                └── Scoped Account Tools (11) ──▶ Controlled at https://sieuthithe.vn/mcp/permissions
+                                                   (9 granular scopes, spend caps, live audit log)
 ```
 
 ---
@@ -24,25 +25,30 @@ https://sieuthithe.vn/mcp
 ## Quick Installation
 
 ### 1. Official MCP Registry (`vn.sieuthithe/mcp`) · VS Code / GitHub MCP
-Published live on `https://registry.modelcontextprotocol.io/v0.1/servers/vn.sieuthithe%2Fmcp/versions/1.1.0` — discoverable in VS Code MCP Gallery, GitHub MCP Registry, and compatible MCP clients.
+Published live on `https://registry.modelcontextprotocol.io/v0.1/servers/vn.sieuthithe%2Fmcp/versions/1.2.0` — discoverable in VS Code MCP Gallery, GitHub MCP Registry, and compatible MCP clients.
 
-### 2. Google Antigravity CLI
+### 2. Claude (`claude.ai`) & ChatGPT (`chatgpt.com`) — OAuth 2.1 (No manual token copy!)
+- **MCP Server URL:** `https://sieuthithe.vn/mcp/oauth`
+- Supports RFC 9728 Protected Resource Metadata, RFC 8414 Authorization Server Metadata, RFC 7591 Dynamic Client Registration (`/oauth/register`), PKCE `S256`, rotating refresh tokens, and RFC 7009 revocation.
+- On authorize (`/oauth/authorize`), pick your exact 9 scopes & daily spend limits; manage or revoke connected AI apps anytime in `https://sieuthithe.vn/mcp/permissions`.
+
+### 3. Google Antigravity CLI
 ```bash
 agy plugin install https://github.com/phamdoanduc/sieuthithe-plugin
 ```
 
-### 3. Anthropic Claude Code
+### 4. Anthropic Claude Code
 ```bash
 /plugin marketplace add phamdoanduc/sieuthithe-plugin
 /plugin install sieuthithe@sieuthithe
 ```
 
-### 4. Google Gemini CLI
+### 5. Google Gemini CLI
 ```bash
 gemini extensions install https://github.com/phamdoanduc/sieuthithe-plugin
 ```
 
-### 5. Cursor / Windsurf / Manual `mcp_config.json`
+### 6. Cursor / Windsurf / Manual `mcp_config.json`
 ```json
 {
   "mcpServers": {
@@ -107,8 +113,12 @@ gemini extensions install https://github.com/phamdoanduc/sieuthithe-plugin
 
 ## Links & Support
 
+- **OAuth 2.1 MCP Endpoint (Claude / ChatGPT):** https://sieuthithe.vn/mcp/oauth
+- **Hybrid MCP Endpoint (IDE / Static Token):** https://sieuthithe.vn/mcp
 - **AI Permissions Portal:** https://sieuthithe.vn/mcp/permissions
 - **MCP & AI Agent Guide:** https://sieuthithe.vn/mcp-guide
 - **B2B REST API Docs & Sandbox:** https://sieuthithe.vn/merchant/document
 - **AI Discovery File (`llms.txt`):** https://sieuthithe.vn/llms.txt
+- **Privacy Policy:** https://sieuthithe.vn/privacy
+- **Terms of Service:** https://sieuthithe.vn/terms
 - **License:** MIT

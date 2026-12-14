@@ -1,6 +1,6 @@
 {
   "name": "sieuthithe",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Vietnam prepaid card exchange (đổi thẻ cào), telco/game softcard store (mua mã thẻ), sales analytics & B2B API management via scoped MCP.",
   "contextFileName": "docs/GEMINI.md",
   "settings": [

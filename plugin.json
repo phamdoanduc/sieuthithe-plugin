@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "sieuthithe",
   "displayName": "Siêu Thị Thẻ",
-  "version": "1.1.0",
-  "description": "Vietnam prepaid card exchange (đổi thẻ cào), telco/game softcard store (mua mã thẻ), sales analytics & B2B API management via scoped MCP.",
+  "version": "1.2.0",
+  "description": "Vietnam prepaid card exchange (đổi thẻ cào), telco/game softcard store (mua mã thẻ), sales analytics & B2B API management via OAuth 2.1 / scoped MCP.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Create a Siêu Thị Thẻ CHARGING API connection and integrate /chargingws/v2 with timing-safe MD5 callback verification",

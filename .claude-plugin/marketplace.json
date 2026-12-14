@@ -1,7 +1,7 @@
 {
   "$schema": "https://www.schemastore.org/claude-code-marketplace.json",
   "name": "sieuthithe",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Official Siêu Thị Thẻ plugin marketplace for Claude Code — Vietnam card exchange, softcard store, sales analytics & B2B API MCP tools.",
   "owner": {
     "name": "Siêu Thị Thẻ",
@@ -10,8 +10,8 @@
   "plugins": [
     {
       "name": "sieuthithe",
-      "description": "Vietnam prepaid card exchange (đổi thẻ cào), telco/game softcard store (mua mã thẻ), sales analytics & B2B API management via 15 scoped MCP tools.",
-      "version": "1.1.0",
+      "description": "Vietnam prepaid card exchange (đổi thẻ cào), telco/game softcard store (mua mã thẻ), sales analytics & B2B API management via 15 scoped MCP tools (OAuth 2.1 + PKCE ready).",
+      "version": "1.2.0",
       "author": {
         "name": "Siêu Thị Thẻ",
         "email": "phamdoanduc@sieuthithe.vn"
