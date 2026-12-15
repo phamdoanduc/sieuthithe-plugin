@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "sieuthithe": {
+      "type": "streamableHttp",
+      "url": "https://sieuthithe.vn/mcp"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "mcp": {
+    "sieuthithe": {
+      "type": "remote",
+      "url": "https://sieuthithe.vn/mcp",
+      "enabled": true
+    }
+  }
+}

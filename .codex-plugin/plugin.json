@@ -1,0 +1,41 @@
+{
+  "name": "sieuthithe",
+  "version": "1.3.0",
+  "description": "Vietnam prepaid card exchange, softcard store, VietQR top-up, sales analytics & B2B APIs (16 scoped MCP tools, OAuth 2.1).",
+  "author": {
+    "name": "Siêu Thị Thẻ",
+    "email": "support@sieuthithe.vn",
+    "url": "https://sieuthithe.vn"
+  },
+  "homepage": "https://sieuthithe.vn/mcp-guide",
+  "repository": "https://github.com/phamdoanduc/sieuthithe-plugin",
+  "license": "MIT",
+  "keywords": ["vietnam", "prepaid-card", "softcard", "vietqr", "b2b-api", "mcp", "fintech"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Siêu Thị Thẻ",
+    "shortDescription": "Vietnam Card Exchange & APIs",
+    "longDescription": "Siêu Thị Thẻ (sieuthithe.vn) official plugin for Vietnam prepaid card exchange (Viettel, Vinaphone, Mobifone, Garena, Zing, Gate, Vcoin), telco/game softcard catalog & purchasing, VietQR top-up guidance, sales analytics, and B2B Merchant APIs via OAuth 2.1.",
+    "developerName": "Siêu Thị Thẻ",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Check live card exchange fees",
+      "Query telco and game softcard stock",
+      "VietQR wallet top-up info",
+      "Sales and cashflow analytics",
+      "Create and configure B2B Merchant APIs",
+      "Purchase softcards within spend caps"
+    ],
+    "websiteURL": "https://sieuthithe.vn",
+    "supportURL": "https://sieuthithe.vn/mcp-guide",
+    "privacyPolicyURL": "https://sieuthithe.vn/privacy",
+    "termsOfServiceURL": "https://sieuthithe.vn/terms",
+    "defaultPrompt": [
+      "Check current Viettel and Garena card exchange fees on Siêu Thị Thẻ.",
+      "Summarize my Siêu Thị Thẻ sales analytics and wallet balance for the last 7 days.",
+      "Show available Garena softcards in stock and generate an MD5 signature example."
+    ],
+    "brandColor": "#0B7A4B",
+    "logo": "./assets/logo.svg"
+  }
+}

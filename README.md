@@ -1,6 +1,6 @@
-# Siêu Thị Thẻ — Official Multi-AI Plugin & MCP Server (v1.2.0)
+# Siêu Thị Thẻ — Official Multi-AI Plugin & MCP Server (v1.3.0)
 
-Official plugin & remote MCP Server for [**Siêu Thị Thẻ**](https://sieuthithe.vn) — the first Vietnamese prepaid card exchange (*đổi thẻ cào*), telco/game softcard catalog (*mua mã thẻ*), and VietQR wallet platform with native **Streamable HTTP MCP**, **OAuth 2.1 + PKCE + Dynamic Client Registration**, and a **granular AI Permissions Portal** (`https://sieuthithe.vn/mcp/permissions`).
+Official plugin & remote MCP Server for [**Siêu Thị Thẻ**](https://sieuthithe.vn) — the first Vietnamese prepaid card exchange (*đổi thẻ cào*), telco/game softcard catalog (*mua mã thẻ*), and VietQR wallet platform with native **Streamable HTTP MCP**, **1-Click OAuth 2.1 + PKCE + DCR**, **OpenAPI 3.1 REST Bridge**, **Interactive VietQR MCP App**, **Claude Desktop `.mcpb`**, and a **granular AI Permissions Portal** (`https://sieuthithe.vn/mcp/permissions`).
 
 Query live telco/game exchange rates and softcard stock, generate/debug MD5 signatures, inspect detailed sales analytics and revenue breakdowns, create/configure B2B Merchant API connections directly from your IDE, submit prepaid cards, and purchase softcards under user-controlled per-order & daily spending limits.
 
@@ -25,12 +25,13 @@ Claude / ChatGPT / Antigravity / Cursor / VS Code / Gemini CLI
 ## Quick Installation
 
 ### 1. Official MCP Registry (`vn.sieuthithe/mcp`) · VS Code / GitHub MCP
-Published live on `https://registry.modelcontextprotocol.io/v0.1/servers/vn.sieuthithe%2Fmcp/versions/1.2.0` — discoverable in VS Code MCP Gallery, GitHub MCP Registry, and compatible MCP clients.
+Published live on `https://registry.modelcontextprotocol.io/v0.1/servers/vn.sieuthithe%2Fmcp/versions/1.3.0` — discoverable in VS Code MCP Gallery, GitHub MCP Registry, and compatible MCP clients.
 
-### 2. Claude (`claude.ai`) & ChatGPT (`chatgpt.com`) — OAuth 2.1 (No manual token copy!)
-- **MCP Server URL:** `https://sieuthithe.vn/mcp/oauth`
-- Supports RFC 9728 Protected Resource Metadata, RFC 8414 Authorization Server Metadata, RFC 7591 Dynamic Client Registration (`/oauth/register`), PKCE `S256`, rotating refresh tokens, and RFC 7009 revocation.
-- On authorize (`/oauth/authorize`), pick your exact 9 scopes & daily spend limits; manage or revoke connected AI apps anytime in `https://sieuthithe.vn/mcp/permissions`.
+### 2. Claude (`claude.ai`) & ChatGPT (`chatgpt.com`) — OAuth 2.1 & OpenAPI 3.1 Actions
+- **MCP Server URL (OAuth 2.1 1-Click):** `https://sieuthithe.vn/mcp/oauth`
+- **ChatGPT Custom GPT Actions (Web / iOS / Android), Dify & n8n (OpenAPI 3.1):** `https://sieuthithe.vn/api/mcp/openapi.json`
+- **Claude Desktop Extension (`.mcpb`, zero-dependency):** `https://sieuthithe.vn/downloads/sieuthithe.mcpb`
+- **Universal Multi-IDE Auto-Installer (12+ IDEs):** Run `./install.ps1 -Target auto` (Windows) or `./install.sh --target auto` (macOS/Linux).
 
 ### 3. Google Antigravity CLI
 ```bash
@@ -69,7 +70,7 @@ gemini extensions install https://github.com/phamdoanduc/sieuthithe-plugin
 
 ---
 
-## Available MCP Tools (15 Tools)
+## Available MCP Tools (16 Tools)
 
 | Tool | Required Scope | Description |
 | :--- | :--- | :--- |
@@ -78,6 +79,7 @@ gemini extensions install https://github.com/phamdoanduc/sieuthithe-plugin
 | `get_api_docs` | Public | Production B2B REST API specifications (`all`, `card_exchange`, `softcard`, `wallet_fund`, `callback`). |
 | `generate_md5_sign` | Public | Compute exact MD5 signatures for `card_exchange`, `softcard`, and `wallet_fund` (never logs secrets). |
 | `get_wallet_balance` | `wallet:read` | Live VND balance, hold balance, discount tier, granted scopes, and remaining daily spend cap. |
+| `get_deposit_info` | `wallet:read` | Active VietQR bank paygates, fee preview, pending deposit QR/memos & Interactive MCP App (`ui://sieuthithe/deposit-qr.html`). |
 | `list_wallet_transactions` | `wallet:read` | Recent wallet ledger entries (`limit` 1–50, filterable by `type` and `search`). |
 | `get_sales_analytics` | `analytics:read` | Detailed revenue & conversion analytics (per-telco breakdown, softcard spend/savings, deposit/withdraw cashflow, daily series; Admin accounts also see platform P&L). |
 | `list_charging_history` | `charging:read` | Recent card exchange submissions (filterable by `telco`, `status`, `request_id`; PINs masked). |

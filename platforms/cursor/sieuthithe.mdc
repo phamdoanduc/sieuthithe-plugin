@@ -1,0 +1,10 @@
+---
+description: Security, spend confirmation, card penalty, VietQR top-up, and secret hygiene guardrails for Siêu Thị Thẻ (sieuthithe.vn).
+globs:
+alwaysApply: false
+---
+- Always confirm exact VND cost with the user before calling `buy_softcard` and pass a unique `request_id`.
+- Always warn about the 50% wrong-value penalty before calling `submit_card_exchange`.
+- Call `get_deposit_info` automatically whenever wallet balance is insufficient.
+- Never hardcode `stt_mcp_...` tokens, B2B `partner_key`, or real card PINs into git-tracked files; use `.env`.
+- Verify `/chargingws/v2` callbacks using timing-safe comparison against `md5(partner_key + code + serial)` and idempotency on `request_id`.

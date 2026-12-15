@@ -4,20 +4,22 @@ description: >-
   Integrate, analyze, and operate on Siêu Thị Thẻ (sieuthithe.vn) — Vietnam's prepaid card exchange (đổi thẻ cào), telco & game softcard store (mua mã thẻ Viettel, Vinaphone, Mobifone, Garena, Zing, Vcoin), VietQR wallet ledger, sales analytics, and B2B Merchant APIs. Use when the user wants to integrate sieuthithe.vn, check live fees or stock, inspect detailed sales analytics, create/update B2B Merchant API connections, submit cards, purchase softcards under spending limits, or debug MD5 signatures via the Siêu Thị Thẻ MCP server.
 ---
 
-# Siêu Thị Thẻ (`sieuthithe.vn`) API & MCP Guide (v1.1)
+# Siêu Thị Thẻ (`sieuthithe.vn`) API & MCP Guide (v1.3)
 
 Use this skill whenever the user builds, debugs, analyzes, or operates on **Siêu Thị Thẻ** (`https://sieuthithe.vn`), Vietnam's prepaid card exchange, softcard wholesale store, top-up gateway, and VietQR wallet platform.
 
 Base URL: `https://sieuthithe.vn`
-Remote MCP Server (Streamable HTTP, 15 scoped tools): `https://sieuthithe.vn/mcp`
-AI Permissions Portal (manage scopes & spend limits): `https://sieuthithe.vn/mcp/permissions`
-Developer Guides: `https://sieuthithe.vn/mcp-guide` · `https://sieuthithe.vn/merchant/document`
+Remote MCP Server — OAuth 2.1 (1-click login for Antigravity, ChatGPT, Claude): `https://sieuthithe.vn/mcp/oauth`
+Remote MCP Server — Hybrid (Public tools + Static Token): `https://sieuthithe.vn/mcp`
+OpenAPI 3.1 & Stateless REST Bridge (ChatGPT Actions / Dify / n8n): `https://sieuthithe.vn/api/mcp/openapi.json`
+AI Permissions Portal (manage 9 scopes & spend limits): `https://sieuthithe.vn/mcp/permissions`
+Developer Guides & Legal: `https://sieuthithe.vn/mcp-guide` · `https://sieuthithe.vn/merchant/document` · `https://sieuthithe.vn/privacy` · `https://sieuthithe.vn/terms`
 
 ---
 
-## 1. MCP Tool Decision Rules (15 Tools · 9 Granular Scopes)
+## 1. MCP Tool Decision Rules (16 Tools · 9 Granular Scopes)
 
-The bundled `sieuthithe` MCP server exposes **4 public tools** (no token required) and **11 account-scoped tools** controlled by the user's AI / MCP Token (`stt_mcp_...`) created at `https://sieuthithe.vn/mcp/permissions`. Legacy Merchant Partner Keys remain supported for read-only & analytics scopes (`wallet:read`, `analytics:read`, `charging:read`, `softcard:read`, `merchant:read`). Bank withdrawals, peer transfers, password changes, and 2FA modifications are permanently excluded from MCP.
+The bundled `sieuthithe` MCP server exposes **4 public tools** (no token required on `/mcp`) and **12 account-scoped tools** (including `get_deposit_info` with Interactive VietQR MCP App `ui://sieuthithe/deposit-qr.html`) controlled via OAuth 2.1 or the user's AI / MCP Token (`stt_mcp_...`) at `https://sieuthithe.vn/mcp/permissions`. Legacy Merchant Partner Keys remain supported for read-only & analytics scopes (`wallet:read`, `analytics:read`, `charging:read`, `softcard:read`, `merchant:read`). Bank withdrawals, peer transfers, password changes, and 2FA modifications are permanently excluded from MCP. Always call `get_deposit_info` automatically when wallet balance is insufficient for `buy_softcard`.
 
 ### Public Tools (No API Key Required)
 

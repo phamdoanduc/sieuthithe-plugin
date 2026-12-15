@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "sieuthithe": {
+      "type": "http",
+      "url": "https://sieuthithe.vn/mcp"
+    }
+  }
+}
